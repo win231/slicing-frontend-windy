@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" :class="{ 'dark': darkMode }" x-cloak>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoga Landing Page - Slicing</title>
+  <!-- Link ke file CSS yang di-compile oleh Tailwind -->
+  <link href="./dist/output.css" rel="stylesheet">
+  
+  <!-- Catatan: 
+    Font diimpor melalui @import di src/input.css 
+    Alpine.js dimuat di akhir <body>
+  -->
+  
+  <style>
+    /* Mencegah FOUC (Flash of Unstyled Content) dengan Alpine.js */
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<!-- PERBAIKAN: Menghapus /DEFAULT dan mengganti /dark dengan -dark -->
+<body class="bg-base-100 text-base-content dark:bg-base-100-dark dark:text-base-content-dark">
+
+  <!-- Wrapper Global untuk Modal -->
+  <div x-data="{ modalOpen: false, dropdownOpen: false }">
+
+    <!-- ===== HEADER & NAVBAR ===== -->
+    <!-- PERBAIKAN: 'bg-base-100/80' dan 'dark:bg-base-100-dark/80' -->
+    <header x-data="{ mobileMenuOpen: false }" class="sticky top-0 z-30 w-full bg-base-100/80 dark:bg-base-100-dark/80 backdrop-blur-lg shadow-sm transition-all duration-300">
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          
+          <!-- Logo -->
+          <a href="#" class="flex items-center space-x-2">
+            <!-- Ikon Logo SVG (Mirip desain) -->
+            <!-- PERBAIKAN: 'text-primary' dan 'dark:text-primary-dark' -->
+            <svg class="h-8 w-8 text-primary dark:text-primary-dark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12ZM8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12Z" />
+            </svg>
+            <!-- PERBAIKAN: 'text-secondary' dan 'dark:text-secondary-dark' -->
+            <span class="font-serif text-3xl font-bold text-secondary dark:text-secondary-dark">YOGA</span>
+          </a>
+
+          <!-- Navigasi Desktop -->
+          <div class="hidden sm:flex sm:items-center sm:space-x-8">
+            <!-- PERBAIKAN: Menerapkan perbaikan sintaks di semua link -->
+            <a href="#" class="font-medium text-base-content dark:text-base-content-dark hover:text-primary dark:hover:text-primary-dark transition-colors">Home</a>
+            <a href="#about" class="font-medium text-base-content-secondary dark:text-base-content-secondary-dark hover:text-primary dark:hover:text-primary-dark transition-colors">About</a>
+            <a href="#classes" class="font-medium text-base-content-secondary dark:text-base-content-secondary-dark hover:text-primary dark:hover:text-primary-dark transition-colors">Classes</a>
+            
+            <!-- Dropdown Menu -->
+            <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+              <button @click="open = !open" class="flex items-center font-medium text-base-content-secondary dark:text-base-content-secondary-dark hover:text-primary dark:hover:text-primary-dark transition-colors">
+                <span>More</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 ml-1 transition-transform" :class="{ 'rotate-180': open }">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              
+              <div x-show="open"
+                   x-transition:enter="transition ease-out duration-200"
+                   x-transition:enter-start="opacity-0 translate-y-2"
+                   x-transition:enter-end="opacity-100 translate-y-0"
+                   x-transition:leave="transition ease-in duration-150"
+                   x-transition:leave-start="opacity-100 translate-y-0"
+                   x-transition:leave-end="opacity-0 translate-y-2"
+                   class="absolute z-10 w-48 mt-2 -right-4 origin-top-right rounded-md shadow-lg bg-base-100 dark:bg-base-200-dark ring-1 ring-black/5 dark:ring-base-300-dark focus:outline-none">
+                <div class="py-1">
+                  <a href="#" class="block px-4 py-2 text-sm text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark">Blog</a>
+                  <a href="#contact" class="block px-4 py-2 text-sm text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark">Contact</a>
+                  <a href="#" class="block px-4 py-2 text-sm text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark">FAQ</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi & Toggle Mode Gelap (Desktop) -->
+          <div class="hidden sm:flex sm:items-center sm:space-x-4">
+            <!-- Dark Mode Toggle -->
+            <button @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)" class="btn btn-ghost btn-circle p-2">
+              <svg x-show="!darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.166 5.106a.75.75 0 00-1.06 1.06l1.59 1.591a.75.75 0 001.061-1.06l-1.59-1.591z" />
+              </svg>
+              <svg x-show="darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 004.463-.69a.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-3.51 1.713-6.622 4.389-8.482a.75.75 0 01.819.162z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <a href="#contact" class="btn btn-primary">Join Now</a>
+          </div>
+
+          <!-- Tombol Toggle Mobile -->
+          <div class="flex items-center sm:hidden">
+            <!-- Dark Mode Toggle Mobile -->
+            <button @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)" class="btn btn-ghost btn-circle p-2">
+              <svg x-show="!darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.166 5.106a.75.75 0 00-1.06 1.06l1.59 1.591a.75.75 0 001.061-1.06l-1.59-1.591z" /></svg>
+              <svg x-show="darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 004.463-.69a.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-3.51 1.713-6.622 4.389-8.482a.75.75 0 01.819.162z" clip-rule="evenodd" /></svg>
+            </button>
+            <!-- Hamburger -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="btn btn-ghost btn-circle p-2">
+              <svg x-show="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+              <svg x-show="mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Menu Mobile (Dropdown) -->
+      <div x-show="mobileMenuOpen" 
+           x-transition:enter="transition ease-out duration-200"
+           x-transition:enter-start="opacity-0 scale-95"
+           x-transition:enter-end="opacity-100 scale-100"
+           x-transition:leave="transition ease-in duration-150"
+           x-transition:leave-start="opacity-100 scale-100"
+           x-transition:leave-end="opacity-0 scale-95"
+           class="sm:hidden absolute z-20 w-full px-2 pb-4"
+           @click.outside="mobileMenuOpen = false">
+        <!-- PERBAIKAN: 'bg-base-100' dan 'dark:bg-base-200-dark' -->
+        <div class="w-full bg-base-100 dark:bg-base-200-dark rounded-lg shadow-lg p-4 space-y-2">
+          <a href="#" class="block w-full px-4 py-2 rounded-md font-medium text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark transition-colors">Home</a>
+          <a href="#about" class="block w-full px-4 py-2 rounded-md font-medium text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark transition-colors">About</a>
+          <a href="#classes" class="block w-full px-4 py-2 rounded-md font-medium text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark transition-colors">Classes</a>
+          <a href="#contact" class="block w-full px-4 py-2 rounded-md font-medium text-base-content dark:text-base-content-dark hover:bg-base-200 dark:hover:bg-base-300-dark transition-colors">Contact</a>
+          <a href="#contact" class="btn btn-primary w-full mt-2">Join Now</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+
+      <!-- ===== Hero Section ===== -->
+      <section class="relative overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-24">
+        <!-- Latar belakang (sesuai desain, harusnya gambar danau/gunung) -->
+        <!-- PERBAIKAN: 'bg-base-200' dan 'dark:bg-base-200-dark' -->
+        <div class="absolute inset-0 bg-base-200 dark:bg-base-200-dark">
+           <!-- Ganti 'onerror' dengan gambar placeholder yang lebih baik jika ada -->
+           <img src="https://placehold.co/1920x1080/A0BCC5/FFFFFF?text=Mountain+Lake" 
+                alt="Mountain lake background" 
+                class="object-cover w-full h-full opacity-60 dark:opacity-40"
+                onerror="this.src='https://placehold.co/1920x1080/A0BCC5/FFFFFF?text=Background+Image'">
+           <!-- PERBAIKAN: 'from-base-100' dan 'dark:from-base-100-dark' -->
+           <div class="absolute inset-0 bg-gradient-to-t from-base-100 dark:from-base-100-dark to-transparent"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Teks Hero -->
+            <div class="text-center lg:text-left">
+              <!-- PERBAIKAN: 'text-secondary' dan 'dark:text-base-content-dark' -->
+              <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-secondary dark:text-base-content-dark">
+                Be The Best <br> Version Of Yourself
+              </h1>
+              <!-- PERBAIKAN: 'text-base-content-secondary' dan 'dark:text-base-content-secondary-dark' -->
+              <p class="mt-6 text-lg sm:text-xl text-base-content-secondary dark:text-base-content-secondary-dark max-w-lg mx-auto lg:mx-0">
+                Discover the transformative power of yoga and mindfulness. Join our community to find balance, strength, and inner peace.
+              </p>
+              <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="#classes" class="btn btn-primary btn-lg px-8 py-4 text-lg">
+                  View Classes
+                </a>
+                <!-- Tombol pemicu modal -->
+                <!-- PERBAIKAN: 'text-secondary', 'dark:text-secondary-dark', 'hover:bg-secondary/10' -->
+                <button @click="modalOpen = true" class="btn btn-ghost btn-lg px-8 py-4 text-lg text-secondary dark:text-secondary-dark hover:bg-secondary/10">
+                  Watch Intro
+                </button>
+              </div>
+            </div>
+
+            <!-- Gambar Hero -->
+            <div class="flex justify-center items-center">
+              <img src="https://placehold.co/500x550/FFFFFF/333333?text=Woman+in+Yoga+Pose" 
+                   alt="Woman in yoga pose" 
+                   class="rounded-lg object-cover"
+                   onerror="this.src='https://placehold.co/500x550/EEEEEE/AAAAAA?text=Image+Placeholder'">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Section: Why Yoga is Important ===== -->
+      <!-- PERBAIKAN: 'bg-base-100' dan 'dark:bg-base-100-dark' -->
+      <section id="about" class="py-20 sm:py-28 bg-base-100 dark:bg-base-100-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Gambar -->
+            <div class="flex justify-center">
+              <img src="https://placehold.co/500x500/EEEEEE/333333?text=Woman+in+Side+Pose" 
+                   alt="Woman in side yoga pose" 
+                   class="rounded-lg object-cover"
+                   onerror="this.src='https://placehold.co/500x500/EEEEEE/AAAAAA?text=Image+Placeholder'">
+            </div>
+            <!-- Teks & List -->
+            <div class="max-w-xl">
+              <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">
+                <!-- PERBAIKAN: 'text-primary' dan 'dark:text-primary-dark' -->
+                Why <span class="text-primary dark:text-primary-dark">YOGA</span> is Important
+              </h2>
+              <p class="mt-6 text-lg text-base-content-secondary dark:text-base-content-secondary-dark">
+                Yoga offers profound benefits for both mind and body, helping you build resilience, reduce stress, and improve physical health.
+              </p>
+              <ul class="mt-8 space-y-6">
+                <li class="flex items-start space-x-4">
+                  <!-- PERBAIKAN: 'bg-primary/10', 'dark:bg-primary-dark/10', 'text-primary', 'dark:text-primary-dark' -->
+                  <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 dark:bg-primary-dark/10 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-primary dark:text-primary-dark">
+                      <path fill-rule="evenodd" d="M4.5 12.75a.75.75 0 01.75-.75h13.5a.75.75 0 010 1.5H5.25a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold">Improves Flexibility</h4>
+                    <p class="mt-1 text-base-content-secondary dark:text-base-content-secondary-dark">Stretching your muscles and increasing your range of motion.</p>
+                  </div>
+                </li>
+                <li class="flex items-start space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 dark:bg-primary-dark/10 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-primary dark:text-primary-dark">
+                       <path fill-rule="evenodd" d="M4.5 12.75a.75.75 0 01.75-.75h13.5a.75.75 0 010 1.5H5.25a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold">Reduces Stress</h4>
+                    <p class="mt-1 text-base-content-secondary dark:text-base-content-secondary-dark">Calming the mind through focused breathing and meditation.</p>
+                  </div>
+                </li>
+                <li class="flex items-start space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 dark:bg-primary-dark/10 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-primary dark:text-primary-dark">
+                       <path fill-rule="evenodd" d="M4.5 12.75a.75.75 0 01.75-.75h13.5a.75.75 0 010 1.5H5.25a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold">Builds Strength</h4>
+                    <p class="mt-1 text-base-content-secondary dark:text-base-content-secondary-dark">Using your own body weight to build lean muscle.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Section: What is Yoga ===== -->
+      <!-- PERBAIKAN: 'bg-secondary' dan 'dark:bg-secondary-dark' -->
+      <section class="py-20 sm:py-28 bg-secondary dark:bg-secondary-dark text-white dark:text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Teks -->
+            <div class="max-w-xl">
+              <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">
+                <!-- PERBAIKAN: 'text-primary-dark' -->
+                What is <span class="text-primary-dark">YOGA?</span>
+              </h2>
+              <p class="mt-6 text-lg text-gray-200">
+                Yoga is a holistic practice originating from ancient India. It combines physical postures (asanas), breath control (pranayama), and meditation to unite the body, mind, and spirit.
+              </p>
+              <p class="mt-4 text-lg text-gray-200">
+                It's not just about physical fitness; it's a path to self-discovery and inner harmony.
+              </p>
+              <a href="#contact" class="btn btn-primary mt-8">Learn More</a>
+            </div>
+            <!-- Gambar -->
+            <div class="flex justify-center">
+              <img src="https://placehold.co/450x450/FFFFFF/333333?text=Woman+in+Meditation" 
+                   alt="Woman meditating" 
+                   class="rounded-lg object-cover"
+                   onerror="this.src='https://placehold.co/450x450/EEEEEE/AAAAAA?text=Image+Placeholder'">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Section: Yoga Type (Classes) ===== -->
+      <!-- PERBAIKAN: 'bg-base-200' dan 'dark:bg-base-100-dark' -->
+      <section id="classes" class="py-20 sm:py-28 bg-base-200 dark:bg-base-100-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">
+              <!-- PERBAIKAN: 'text-primary' dan 'dark:text-primary-dark' -->
+              Explore <span class="text-primary dark:text-primary-dark">YOGA</span> Type
+            </h2>
+            <p class="mt-4 text-lg text-base-content-secondary dark:text-base-content-secondary-dark">
+              We offer a variety of classes tailored to your needs, from gentle flows to dynamic power sessions.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+            <!-- Card 1 -->
+            <div class="card text-center">
+              <div class="card-body items-center">
+                <!-- PERBAIKAN: 'bg-primary/10', 'dark:bg-primary-dark/10', 'text-primary', 'dark:text-primary-dark' -->
+                <div class="p-4 bg-primary/10 dark:bg-primary-dark/10 rounded-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-primary dark:text-primary-dark">
+                    <path d="M12.378 1.602a.75.75 0 00-.756 0L3 7.23V13.5a.75.75 0 00.75.75h3a.75.75 0 00.75-.75V9.602l4.5-3.001 4.5 3.001V13.5a.75.75 0 00.75.75h3a.75.75 0 00.75-.75V7.23l-8.622-5.629zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zM13.5 13.5a.75.75 0 00-.75-.75H11.25a.75.75 0 000 1.5H12v2.25a.75.75 0 001.5 0V13.5z"/>
+                  </svg>
+                </div>
+                <h3 class="card-title text-2xl font-bold mt-4">Vinyasa Flow</h3>
+                <p class="text-base-content-secondary dark:text-base-content-secondary-dark mt-2">A dynamic practice linking breath to movement, building heat and strength.</p>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card text-center">
+              <div class="card-body items-center">
+                <div class="p-4 bg-primary/10 dark:bg-primary-dark/10 rounded-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-primary dark:text-primary-dark">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm0 4.125a.75.75 0 01.75.75v3a.75.75 0 01-1.5 0V7.125a.75.75 0 01.75-.75zM12 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <h3 class="card-title text-2xl font-bold mt-4">Hatha Yoga</h3>
+                <p class="text-base-content-secondary dark:text-base-content-secondary-dark mt-2">A foundational practice focusing on basic postures and alignment.</p>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card text-center">
+              <div class="card-body items-center">
+                <div class="p-4 bg-primary/10 dark:bg-primary-dark/10 rounded-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-primary dark:text-primary-dark">
+                    <path d="M11.644 1.59a.75.75 0 01.712 0l9 4.5a.75.75 0 010 1.32l-9 4.5a.75.75 0 01-.712 0l-9-4.5a.75.75 0 010-1.32l9-4.5zM12 14.1l-9-4.5 9 4.5 9-4.5-9 4.5zm0 4.5l-9-4.5 9 4.5 9-4.5-9 4.5z"/>
+                  </svg>
+                </div>
+                <h3 class="card-title text-2xl font-bold mt-4">Restorative Yoga</h3>
+                <p class="text-base-content-secondary dark:text-base-content-secondary-dark mt-2">A gentle, slow-paced practice using props to fully relax the body.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Section: CTA (Sesuai Desain) ===== -->
+      <!-- PERBAIKAN: 'bg-secondary' dan 'dark:bg-secondary-dark' -->
+      <section class="py-16 sm:py-20 bg-secondary dark:bg-secondary-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row justify-between items-center gap-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white text-center lg:text-left">
+              Our New Yoga Class Is <br> Coming Soon!
+            </h2>
+            <div class="flex-shrink-0">
+              <a href="#contact" class="btn btn-primary btn-lg px-8 py-4 text-lg">
+                Join Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Section: Form Kontak (Demonstrasi Form) ===== -->
+      <!-- PERBAIKAN: 'bg-base-100' dan 'dark:bg-base-100-dark' -->
+      <section id="contact" class="py-20 sm:py-28 bg-base-100 dark:bg-base-100-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">
+              <!-- PERBAIKAN: 'text-primary' dan 'dark:text-primary-dark' -->
+              Contact <span class="text-primary dark:text-primary-dark">Us</span>
+            </h2>
+            <p class="mt-4 text-lg text-base-content-secondary dark:text-base-content-secondary-dark">
+              Have questions? Fill out the form below to get in touch with our team.
+            </p>
+          </div>
+
+          <form class="mt-16 max-w-2xl mx-auto space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="first-name" class="form-label">First Name</label>
+                <input type="text" id="first-name" class="form-input" placeholder="John">
+              </div>
+              <div>
+                <label for="last-name" class="form-label">Last Name</label>
+                <input type="text" id="last-name" class="form-input" placeholder="Doe">
+              </div>
+            </div>
+            
+            <div>
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" class="form-input" placeholder="john.doe@example.com">
+            </div>
+
+            <div>
+              <label for="class-type" class="form-label">Interested Class</label>
+              <select id="class-type" class="form-select">
+                <option>Select a class...</option>
+                <option>Vinyasa Flow</option>
+                <option>Hatha Yoga</option>
+                <option>Restorative Yoga</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" class="form-textarea" rows="4" placeholder="Your message..."></textarea>
+            </div>
+            
+            <fieldset>
+              <legend class="form-label">Experience Level</legend>
+              <div class="mt-2 space-y-2 sm:space-y-0 sm:flex sm:space-x-6">
+                <div class="flex items-center">
+                  <input id="level-beginner" name="level" type="radio" class="form-radio">
+                  <label for="level-beginner" class="ml-2 block text-sm text-base-content dark:text-base-content-dark">Beginner</label>
+                </div>
+                <div class="flex items-center">
+                  <input id="level-intermediate" name="level" type="radio" class="form-radio" checked>
+                  <label for="level-intermediate" class="ml-2 block text-sm text-base-content dark:text-base-content-dark">Intermediate</label>
+                </div>
+                <div class="flex items-center">
+                  <input id="level-advanced" name="level" type="radio" class="form-radio">
+                  <label for="level-advanced" class="ml-2 block text-sm text-base-content dark:text-base-content-dark">Advanced</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="flex items-start">
+              <div class="flex-shrink-0">
+                <input id="newsletter" name="newsletter" type="checkbox" class="form-checkbox">
+              </div>
+              <div class="ml-3">
+                <label for="newsletter" class="text-sm text-base-content dark:text-base-content-dark">
+                  I agree to receive the newsletter and updates.
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <!-- PERBAIKAN: 'bg-base-200', 'dark:bg-base-200-dark', 'text-base-content-secondary', 'dark:text-base-content-secondary-dark' -->
+    <footer class="bg-base-200 dark:bg-base-200-dark text-base-content-secondary dark:text-base-content-secondary-dark">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+          <!-- Kolom Logo -->
+          <div class="col-span-2 lg:col-span-1">
+            <a href="#" class="flex items-center space-x-2">
+              <!-- PERBAIKAN: 'text-primary' dan 'dark:text-primary-dark' -->
+              <svg class="h-8 w-8 text-primary dark:text-primary-dark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12ZM8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12Z" />
+              </svg>
+              <!-- PERBAIKAN: 'text-secondary' dan 'dark:text-secondary-dark' -->
+              <span class="font-serif text-3xl font-bold text-secondary dark:text-secondary-dark">YOGA</span>
+            </a>
+            <p class="mt-4 text-sm">Find your balance, mind, and body.</p>
+          </div>
+          
+          <!-- Navigasi Footer -->
+          <div>
+            <!-- PERBAIKAN: 'text-base-content' dan 'dark:text-base-content-dark' -->
+            <h5 class="font-semibold text-base-content dark:text-base-content-dark">Explore</h5>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Classes</a></li>
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Workshops</a></li>
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold text-base-content dark:text-base-content-dark">About</h5>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Our Story</a></li>
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Teachers</a></li>
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold text-base-content dark:text-base-content-dark">Support</h5>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">FAQ</a></li>
+              <li><a href="#contact" class="hover:text-primary dark:hover:text-primary-dark">Contact</a></li>
+              <li><a href="#" class="hover:text-primary dark:hover:text-primary-dark">Privacy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold text-base-content dark:text-base-content-dark">Follow Us</h5>
+            <div class="flex mt-4 space-x-4">
+              <!-- Ikon sosial media placeholder -->
+              <a href="#" class="hover:text-primary dark:hover:text-primary-dark">FB</a>
+              <a href="#" class="hover:text-primary dark:hover:text-primary-dark">IG</a>
+              <a href="#" class="hover:text-primary dark:hover:text-primary-dark">YT</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <!-- PERBAIKAN: 'border-base-300' dan 'dark:border-base-300-dark' -->
+        <div class="mt-12 pt-8 border-t border-base-300 dark:border-base-300-dark text-center text-sm">
+          &copy; 2025 Yoga Studio. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== MODAL (Interaktif) ===== -->
+    <div x-show="modalOpen" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-40 flex items-center justify-center">
+      
+      <!-- Backdrop -->
+      <div @click="modalOpen = false" class="modal-backdrop"></div>
+      
+      <!-- Modal Box -->
+      <div x-show="modalOpen"
+           x-transition:enter="transition ease-out duration-300"
+           x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+           x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+           x-transition:leave="transition ease-in duration-200"
+           x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+           class="modal-box"
+           @click.stop>
+        
+        <h3 class="text-2xl font-bold font-serif">Intro to Yoga</h3>
+        <p class="mt-4 text-base-content-secondary dark:text-base-content-secondary-dark">
+          Watch this short video to understand the benefits of starting your yoga journey with us.
+        </p>
+
+        <!-- Placeholder Video -->
+        <!-- PERBAIKAN: 'bg-base-200' dan 'dark:bg-base-300-dark' -->
+        <div class="aspect-w-16 aspect-h-9 mt-4 bg-base-200 dark:bg-base-300-dark rounded-lg flex items-center justify-center">
+          <span class="text-base-content-secondary dark:text-base-content-secondary-dark">Video Placeholder</span>
+        </div>
+
+        <div class="mt-6 flex justify-end space-x-3">
+          <button @click="modalOpen = false" class="btn btn-ghost">
+            Cancel
+          </button>
+          <button @click="modalOpen = false" class="btn btn-primary">
+            Watch Now
+          </button>
+        </div>
+
+        <!-- Tombol Close di Pojok -->
+        <button @click="modalOpen = false" class="absolute top-4 right-4 btn btn-ghost btn-circle p-1">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+  </div> <!-- Akhir dari wrapper global -->
+
+  <!-- Muat Alpine.js v3 -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+</body>
+</html>
+

@@ -1,5 +1,7 @@
 import formsPlugin from "@tailwindcss/forms";
-import defaultTheme from "tailwindcss/defaultTheme";
+// PERBAIKAN: Mengubah import ESM menjadi CJS require agar kompatibel dengan tool upgrade
+// import defaultTheme from 'tailwindcss/defaultTheme';
+const defaultTheme = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 export default {
